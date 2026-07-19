@@ -4,6 +4,11 @@ export default defineNuxtConfig({
   experimental: {
     appManifest: false
   },
+  nitro: {
+    prerender: {
+      routes: Array.from({ length: 720 }, (_, index) => `/profissionais/${index + 1}`)
+    }
+  },
   modules: ['@pinia/nuxt', '@nuxt/image', '@nuxtjs/google-fonts'],
   css: ['~/assets/css/main.css'],
   image: {
@@ -21,6 +26,7 @@ export default defineNuxtConfig({
     download: true
   },
   app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Atlas Pro - Catálogo de profissionais',

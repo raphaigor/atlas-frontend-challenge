@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "prepare": "nuxt prepare",
     "preview": "nuxt preview",
+    "preview:static": "node scripts/preview-static.mjs",
     "test": "pnpm test:unit && pnpm test:e2e",
     "test:e2e": "playwright test",
     "test:unit": "vitest run",

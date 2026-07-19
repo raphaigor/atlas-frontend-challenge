@@ -47,6 +47,33 @@ pnpm build
 pnpm preview
 ```
 
+Build estático para hospedagem PHP/Apache simples:
+
+```bash
+pnpm generate
+```
+
+Envie o conteúdo de `.output/public` para a pasta pública da hospedagem. Não teste abrindo `index.html` direto pelo navegador, porque `file://` bloqueia os módulos JavaScript e o `_payload.json` por CORS. Teste sempre via HTTP:
+
+```bash
+pnpm preview:static
+```
+
+Se o projeto for publicado em uma subpasta, gere informando a base da URL. Exemplo para `https://dominio.com/atlas/` no PowerShell:
+
+```powershell
+$env:NUXT_APP_BASE_URL='/atlas/'
+pnpm generate
+```
+
+No bash/zsh:
+
+```bash
+NUXT_APP_BASE_URL=/atlas/ pnpm generate
+```
+
+O arquivo `public/.htaccess` é copiado para o build e faz o fallback para `200.html`, necessário para rotas como `/favoritos` e `/profissionais/123` em hospedagens Apache.
+
 Validação de tipos:
 
 ```bash
